@@ -80,6 +80,37 @@ test("@smoke /solutions — DriveDesk links out and is not marked illustrative",
   ).toHaveCount(0);
 });
 
+/*
+ * bangipos and bangifidelity sit in the same tier as DriveDesk: live products
+ * on their own domains. Same guarantees — they link out, and no placeholder
+ * marker (and so no "not sold off the shelf" disclaimer) may wrap them.
+ * The headings are sr-only (the logo carries the name visually), hence
+ * toBeAttached rather than toBeVisible.
+ */
+for (const [name, url] of [
+  ["bangipos", "https://bangipos.ma"],
+  ["bangifidelity", "https://bangifidelity.ma"],
+] as const) {
+  test(`@smoke /solutions — ${name} links out and is not marked illustrative`, async ({
+    page,
+  }) => {
+    await page.goto("/en/solutions");
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeAttached();
+
+    const link = page.locator(`a[href="${url}"]`).first();
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+
+    await expect(
+      page.locator('[data-placeholder="true"]', {
+        has: page.getByRole("heading", { name, exact: true }),
+      }),
+    ).toHaveCount(0);
+  });
+}
+
 test("@smoke /solutions/:slug — renders and is marked illustrative", async ({
   page,
 }) => {

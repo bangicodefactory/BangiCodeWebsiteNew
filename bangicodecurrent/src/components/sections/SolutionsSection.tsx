@@ -3,7 +3,8 @@ import { NewTabHint } from "@/components/NewTabHint";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
-import { DRIVEDESK } from "@/lib/solutions";
+import { DRIVEDESK, PRODUCTS } from "@/lib/solutions";
+import { ProductCard } from "@/components/sections/ProductCard";
 
 /*
  * Two tiers, and the split is the point.
@@ -111,6 +112,13 @@ export async function SolutionsSection() {
             </Button>
           </div>
         </article>
+
+        {/* ── bangipos + bangifidelity: also ours, also live ─────────────── */}
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {PRODUCTS.map((p) => (
+            <ProductCard key={p.key} product={p} namespace="Home.solutions" />
+          ))}
+        </div>
 
         {/* ── The three patterns: still illustrative ──────────────────────── */}
         <p className="text-muted-foreground mt-12 font-mono text-xs tracking-widest uppercase">

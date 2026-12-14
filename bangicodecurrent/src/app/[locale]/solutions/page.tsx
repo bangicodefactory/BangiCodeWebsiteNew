@@ -6,7 +6,8 @@ import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { buildAlternates } from "@/lib/alternates";
-import { DRIVEDESK, SOLUTIONS } from "@/lib/solutions";
+import { DRIVEDESK, PRODUCTS, SOLUTIONS } from "@/lib/solutions";
+import { ProductCard } from "@/components/sections/ProductCard";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -114,6 +115,18 @@ export default async function SolutionsPage() {
             </Button>
           </div>
         </article>
+
+        {/* ── bangipos + bangifidelity: also ours, also live ─────────────── */}
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {PRODUCTS.map((p) => (
+            <ProductCard
+              key={p.key}
+              product={p}
+              namespace="Solutions"
+              headingLevel="h2"
+            />
+          ))}
+        </div>
       </section>
 
       <section className="max-w-content mx-auto px-4 pb-16 sm:px-6 sm:pb-24">

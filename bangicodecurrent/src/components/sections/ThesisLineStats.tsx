@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 import { NewTabHint } from "@/components/NewTabHint";
-import { DRIVEDESK } from "@/lib/solutions";
+import { DRIVEDESK, PRODUCTS } from "@/lib/solutions";
 
 /*
  * The stats strip that closes Design D's dark hero band. It is a separate
@@ -14,7 +14,8 @@ import { DRIVEDESK } from "@/lib/solutions";
  * desk, and a promise the business cannot keep is worse than no promise.
  */
 /**
- * @param showProduct - render the DriveDesk line under the stats. Default true
+ * @param showProduct - render the own-products row (DriveDesk, bangipos,
+ *   bangifidelity) under the stats. Default true
  *   (the home page). /about passes false: it renders this same component AND
  *   has its own DriveDesk entry in the founding-story column, where the fact
  *   sits better next to "founded 2020 / 12 people / four practices". Without
@@ -31,6 +32,24 @@ export async function ThesisLineStats({
     { value: t("clientsValue"), label: t("clientsLabel") },
     { value: t("projectsValue"), label: t("projectsLabel") },
     { value: t("yearsValue"), label: t("yearsLabel") },
+  ];
+
+  /*
+   * Our own live products, DriveDesk first. Names, lines and link labels are
+   * messages; the URLs come from lib/solutions so this row and /solutions
+   * cannot point at different addresses.
+   */
+  const pos = PRODUCTS.find((p) => p.key === "pos")!;
+  const fid = PRODUCTS.find((p) => p.key === "fid")!;
+  const products = [
+    {
+      name: t("productName"),
+      body: t("productBody"),
+      cta: t("productCta"),
+      url: DRIVEDESK.url,
+    },
+    { name: t("posName"), body: t("posBody"), cta: t("posCta"), url: pos.url },
+    { name: t("fidName"), body: t("fidBody"), cta: t("fidCta"), url: fid.url },
   ];
 
   return (
@@ -79,46 +98,51 @@ export async function ThesisLineStats({
         </dl>
 
         {/*
-         * DriveDesk, one screen below the hero.
+         * Our own products, one screen below the hero.
          *
          * Everything above this line is a claim — 20+, 24+, 5y, "code that
          * lasts" — and a visitor has no way to check any of it until the
-         * featured case, a screen further down. This is the one thing on the
-         * page they can verify in a click: a product we built and run, live on
-         * its own domain. It belongs where the claims are made, not only in
-         * /solutions where someone has to go looking for it.
+         * featured case, a screen further down. These are the things on the
+         * page they can verify in a click: products we built and run, live on
+         * their own domains. They belong where the claims are made, not only
+         * in /solutions where someone has to go looking for them.
          *
-         * A line, not a card. The stats are the point of this band; this sits
-         * under them as a footnote with a link, so it adds ~90px rather than
-         * pushing the whole page down.
+         * A footnote row, not cards. The stats are the point of this band; the
+         * products sit under them as three short columns with a link each —
+         * stacked on mobile, three across from sm — so the band grows by a
+         * line or two rather than by a second section.
          */}
         {showProduct && (
           <div className="border-border mt-10 border-t pt-8">
             <p className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
               {t("productLabel")}
             </p>
-            <div className="mt-3 flex flex-col items-center justify-center gap-x-3 gap-y-2 sm:flex-row sm:flex-wrap">
-              <span className="font-display text-foreground text-xl font-bold tracking-tight">
-                {t("productName")}
-              </span>
-              <span className="font-body text-muted-foreground text-sm text-balance">
-                {t("productBody")}
-              </span>
-            </div>
-            {/* Plain <a>: leaves the site, so it must not be locale-prefixed. */}
-            <a
-              href={DRIVEDESK.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-secondary-container focus-visible:ring-ring mt-4 inline-flex items-center gap-1.5 rounded-sm py-1.5 font-mono text-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-            >
-              {t("productCta")}
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 rtl:-scale-x-100"
-              />
-              <NewTabHint />
-            </a>
+            <ul className="reveal-stagger mt-6 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-3 sm:gap-6">
+              {products.map((p) => (
+                <li key={p.url} className="flex flex-col items-center gap-2">
+                  <span className="font-display text-foreground text-xl font-bold tracking-tight">
+                    {p.name}
+                  </span>
+                  <span className="font-body text-muted-foreground max-w-xs text-sm text-balance">
+                    {p.body}
+                  </span>
+                  {/* Plain <a>: leaves the site, so it must not be locale-prefixed. */}
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-secondary-container focus-visible:ring-ring mt-1 inline-flex items-center gap-1.5 rounded-sm py-1.5 font-mono text-sm underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    {p.cta}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="size-4 rtl:-scale-x-100"
+                    />
+                    <NewTabHint />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
