@@ -38,6 +38,44 @@ export const DRIVEDESK = {
   featureKeys: ["ddF01", "ddF02", "ddF03", "ddF04", "ddF05", "ddF06"],
 } as const;
 
+/**
+ * The other products Bangicode builds and runs, shown as a pair of cards under
+ * the DriveDesk panel. Same tier as DriveDesk — real, live, on their own
+ * domains — so the same rules apply: NO data-placeholder, never under the
+ * "not sold off the shelf" note, and the card links out rather than to a
+ * /solutions/<slug> route that does not exist.
+ *
+ * DriveDesk keeps the full-width featured panel because it is the one with a
+ * case study behind it (RentCar.ma, FeaturedCase). These two are its siblings,
+ * not its replacements.
+ *
+ * `key` is the message-key prefix in both `Home.solutions` and `Solutions`
+ * (`<key>Name`, `<key>Tagline`, `<key>Body`, `<key>F01…`, `<key>Cta`).
+ *
+ * Logos are the `-horizontal-compact` lockups from each product's design
+ * system (no tagline — the card states the tagline in text, translated). They
+ * are drawn in paths, so they need no font, and the intrinsic size is the
+ * SVG's own viewBox.
+ */
+export const PRODUCTS = [
+  {
+    key: "pos",
+    url: "https://bangipos.ma",
+    domain: "bangipos.ma",
+    logo: { src: "/products/bangipos.svg", width: 1297, height: 560 },
+    featureKeys: ["posF01", "posF02", "posF03", "posF04", "posF05", "posF06"],
+  },
+  {
+    key: "fid",
+    url: "https://bangifidelity.ma",
+    domain: "bangifidelity.ma",
+    logo: { src: "/products/bangifidelity.svg", width: 1596, height: 560 },
+    featureKeys: ["fidF01", "fidF02", "fidF03", "fidF04", "fidF05", "fidF06"],
+  },
+] as const;
+
+export type Product = (typeof PRODUCTS)[number];
+
 export const SOLUTIONS = [
   { slug: "tableserve", key: "p02" },
   { slug: "scholaris", key: "p03" },
